@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lê Quý Dương</title>
+<meta name="claude:search" content="Personal portfolio page of a finance and data student, in Vietnamese and English. Shows a financial early-warning project with its test results, research papers, experience, awards and contact. White page with a deep blue panel and a two-bar comparison. Also: CV site, personal website, resume.">
+<meta name="description" content="Lê Quý Dương, sinh viên Tin học Tài chính – Kế toán, Học viện Tài chính. Dự án dữ liệu tài chính, nghiên cứu và hoạt động.">
+<meta property="og:title" content="Lê Quý Dương">
+<meta property="og:description" content="Dự án dữ liệu tài chính, nghiên cứu và hoạt động.">
+<link rel="stylesheet" href="fonts/archivo.css">
+<script>{const q=new URLSearchParams(location.search).get('lang');if(q==='en'||q==='vi')document.documentElement.lang=q}</script>
+<style>
+:root{--ink:#14205c;--field:#1d2f8f;--rule:#c9d3f2;--red:#d3223a;--soft:#4b568a;--bg:#fff;--g:max(5vw,18px,calc((100% - 1160px)/2))}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Archivo,"Segoe UI",Arial,sans-serif;overflow-x:clip}
+html[lang=vi] [lang=en],html[lang=en] [lang=vi]{display:none}
+a{color:inherit;text-underline-offset:.2em}
+img{display:block;max-width:100%;height:auto}
+h1,h2,h3,p,ul,dl,dd,figure{margin:0}
+h1,h2{font-stretch:112%;font-weight:800;line-height:1.08;text-wrap:balance}
+h1{font-size:clamp(40px,6vw,68px)}
+h2{font-size:clamp(27px,3.4vw,40px)}
+h3{font-size:19px;line-height:1.35;font-weight:700}
+p{max-width:66ch}
+:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+.band{padding:clamp(48px,7vw,96px) var(--g)}
+.in{max-width:1160px;margin:auto}
+.top{display:flex;flex-wrap:wrap;gap:4px 24px;align-items:center;padding:10px var(--g)}
+.top nav{display:flex;flex-wrap:wrap;gap:0 22px;margin-right:auto}
+.top a{padding:10px 0;text-decoration:none}
+.top a:hover{text-decoration:underline}
+.lang button{font:inherit;color:inherit;background:none;border:0;min-height:44px;padding:0 10px;cursor:pointer}
+.lang button[aria-pressed=true]{font-weight:700;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.3em}
+
+.hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);min-height:min(78vh,720px)}
+.who{padding:clamp(36px,6vw,84px) clamp(24px,4vw,64px) clamp(36px,6vw,84px) max(5vw,18px,calc((100vw - 1160px)/2));align-self:center}
+.who p{margin-top:22px;font-size:20px;line-height:1.5}
+.who p+p{font-size:17px;color:var(--soft);margin-top:14px}
+.act{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+.act a{display:inline-flex;align-items:center;min-height:48px;padding:0 20px;border:2px solid var(--field);text-decoration:none;font-weight:600}
+.act a:first-child{background:var(--field);color:#fff}
+.act a:hover{background:var(--ink);border-color:var(--ink);color:#fff}
+
+.proof{background:var(--field);color:#fff;padding:clamp(32px,5vw,64px) clamp(22px,4vw,60px);display:flex;flex-direction:column;justify-content:center;gap:26px}
+.proof h2{font-size:clamp(23px,2.5vw,31px);line-height:1.2}
+.bars{display:grid;gap:20px}
+.bars b{display:block;font-weight:600;margin-bottom:6px}
+.row{display:flex;align-items:center;gap:14px}
+.row i{display:block;height:54px;background:#8fa2ee;flex:none}
+.row.win i{background:#fff}
+.row span{font-size:34px;font-weight:800;font-stretch:112%;line-height:1;white-space:nowrap}
+.tick{width:38px;height:38px;flex:none}
+.tick path{fill:none;stroke:#ff6b7c;stroke-width:6;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:70;animation:tick .5s .5s both}
+@keyframes tick{from{stroke-dashoffset:70}to{stroke-dashoffset:0}}
+.proof small{font-size:15px;line-height:1.5;color:#dbe2ff;max-width:52ch}
+
+.lead{margin-top:18px;font-size:19px}
+.hint{margin-top:14px;font-size:15px;color:var(--soft)}
+.story{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px clamp(32px,5vw,72px);margin-top:44px}
+.story h3{margin-bottom:8px}
+.n{font:inherit;font-weight:700;color:inherit;background:none;border:0;border-bottom:2px solid var(--red);padding:0;cursor:pointer;line-height:1.2}
+.n:hover,.n[aria-expanded=true]{background:#fde7ea}
+.src{display:block;margin:10px 0 4px;padding:10px 14px;background:#fde7ea;font-size:15px;line-height:1.5}
+.src[hidden]{display:none}
+figure{margin-top:52px}
+figure img{border:1px solid var(--rule);width:100%}
+figcaption{margin-top:10px;font-size:15px;color:var(--soft)}
+.tools{margin-top:36px}
+
+.ledger{background:#eef2ff}
+.ent{display:grid;grid-template-columns:200px minmax(0,1fr);gap:6px 40px;padding:24px 0;border-top:1px solid var(--rule)}
+.ent:first-of-type{margin-top:32px}
+.ent>span{color:var(--soft)}
+.ent p{margin-top:6px}
+.me{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px clamp(32px,5vw,72px)}
+.me p+p{margin-top:16px}
+.me h2+p{margin-top:20px}
+dl{display:grid;gap:18px}
+dt{font-weight:700}
+.end{background:var(--field);color:#fff}
+.end p{margin-top:16px;font-size:19px}
+.end .act a{border-color:#fff}
+.end .act a:first-child{background:#fff;color:var(--field)}
+@media(max-width:820px){.hero,.story,.me{grid-template-columns:minmax(0,1fr)}.hero{min-height:0}.who{padding-right:max(5vw,18px)}.proof{padding-inline:max(5vw,18px)}.ent{grid-template-columns:minmax(0,1fr)}.row i{height:44px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.tick path{animation:none}}
+</style>
+</head>
+<body>
+<header class="top">
+  <nav>
+    <a href="#finreport">FinReport</a>
+    <a href="#research"><span lang="vi">Nghiên cứu</span><span lang="en">Research</span></a>
+    <a href="#experience"><span lang="vi">Hoạt động</span><span lang="en">Experience</span></a>
+    <a href="#about"><span lang="vi">Về tôi</span><span lang="en">About me</span></a>
+  </nav>
+  <div class="lang" role="group" aria-label="Ngôn ngữ / Language">
+    <button type="button" id="to-vi" data-l="vi">Tiếng Việt</button><button type="button" id="to-en" data-l="en">English</button>
+  </div>
+</header>
+
+<main>
+<section class="hero">
+  <div class="who">
+    <h1>Lê Quý Dương</h1>
+    <p><span lang="vi">Sinh viên Tin học Tài chính – Kế toán, Học viện Tài chính. Tôi làm việc với dữ liệu tài chính và kiểm tra kết quả của mình trên số liệu thật, kể cả khi kết quả không như mong đợi.</span><span lang="en">Financial and Accounting Informatics student at the Academy of Finance, Hanoi. I work with financial data and test my results on real figures, even when they don’t go my way.</span></p>
+    <p><span lang="vi">Đang tìm vị trí thực tập về dữ liệu hoặc phân tích rủi ro tại Hà Nội.</span><span lang="en">Looking for an internship in data or risk analysis in Hanoi.</span></p>
+    <div class="act">
+      <a href="mailto:lequyduonqq@gmail.com"><span lang="vi">Gửi email cho tôi</span><span lang="en">Email me</span></a>
+      <a href="https://github.com/yuonq">GitHub</a>
+    </div>
+  </div>
+  <div class="proof">
+    <h2><span lang="vi">Hệ thống cảnh báo tôi xây đã thua một quy tắc chỉ có một dòng</span><span lang="en">The warning system I built lost to a one-line rule</span></h2>
+    <div class="bars">
+      <div><b><span lang="vi">Mức cảnh báo của hệ thống</span><span lang="en">My system’s alert levels</span></b>
+        <div class="row"><i style="width:10.3%"></i><span><span lang="vi">1,0×</span><span lang="en">1.0×</span></span></div></div>
+      <div><b><span lang="vi">Quy tắc “doanh nghiệp đang lỗ”</span><span lang="en">“The company is losing money”</span></b>
+        <div class="row win"><i style="width:60%"></i><span><span lang="vi">5,8×</span><span lang="en">5.8×</span></span><svg class="tick" viewBox="0 0 40 40" aria-hidden="true"><path d="M6 22 16 33 35 6"/></svg></div></div>
+    </div>
+    <small><span lang="vi">Khả năng phát hiện doanh nghiệp bị sàn cảnh báo, so với chọn ngẫu nhiên (1,0×). Kiểm định trên 279 doanh nghiệp niêm yết. Tôi công bố kết quả này và thiết kế lại sản phẩm.</span><span lang="en">How well each one finds companies later flagged by the exchange, compared with picking at random (1.0×). Tested on 279 listed companies. I published the result and redesigned the product.</span></small>
+  </div>
+</section>
+
+<section class="band" id="finreport"><div class="in">
+  <h2><span lang="vi">FinReport Intelligence</span><span lang="en">FinReport Intelligence</span></h2>
+  <p class="lead"><span lang="vi">Công cụ giúp người làm tín dụng đọc báo cáo tài chính và thấy sớm dấu hiệu rủi ro. Dự án cá nhân, 09/2026 – 12/2026.</span><span lang="en">A tool that helps credit analysts read financial statements and spot risk early. Personal project, 09/2026 – 12/2026.</span></p>
+  <p class="hint"><span lang="vi">Bấm vào số gạch chân đỏ để xem con số đó từ đâu ra.</span><span lang="en">Select any figure underlined in red to see where it comes from.</span></p>
+  <div class="act">
+    <a href="https://finreport-intelligence-djnueebdxvjjec4gkovzrd.streamlit.app/"><span lang="vi">Mở bản demo</span><span lang="en">Open the demo</span></a>
+    <a href="https://github.com/yuonq/finreport-intelligence"><span lang="vi">Xem mã nguồn</span><span lang="en">View the code</span></a>
+  </div>
+  <p class="hint"><span lang="vi">Demo chạy trên máy chủ miễn phí. Nếu app đang ngủ, bấm nút đánh thức và chờ vài phút.</span><span lang="en">The demo runs on free hosting. If it is asleep, select the wake-up button and allow a few minutes.</span></p>
+
+  <div class="story" id="story"></div>
+
+  <figure>
+    <span lang="vi"><img src="img/finreport-vi.png" width="1600" height="1000" alt="Màn hình Tổng quan ngành của FinReport: bản đồ mức cảnh báo theo doanh nghiệp và năm"></span>
+    <span lang="en"><img src="img/finreport-en.png" width="1600" height="1000" loading="lazy" alt="FinReport industry overview: a map of alert levels by company and year"></span>
+    <figcaption><span lang="vi">Màn hình Tổng quan ngành với bộ dữ liệu giả lập gồm 12 doanh nghiệp hư cấu.</span><span lang="en">The industry overview, shown with the synthetic dataset of 12 fictional companies.</span></figcaption>
+  </figure>
+  <p class="tools"><strong><span lang="vi">Công cụ đã dùng:</span><span lang="en">Built with:</span></strong> Python, SQL, dbt, DuckDB, Parquet, Power BI, Streamlit, GitHub Actions</p>
+</div></section>
+
+<section class="band ledger" id="research"><div class="in">
+  <h2><span lang="vi">Nghiên cứu về AI trong kế toán</span><span lang="en">Research on AI in accounting</span></h2>
+  <div class="ent"><span>11/2026</span><div>
+    <h3><a href="https://www.quanlynhanuoc.vn/2026/11/25/lien-thong-du-lieu-phuc-vu-giam-sat-rui-ro-gian-lan-ke-toan-bang-tri-tue-nhan-tao/"><span lang="vi">Liên thông dữ liệu phục vụ giám sát rủi ro gian lận kế toán bằng trí tuệ nhân tạo</span><span lang="en">Data interconnection for AI-based monitoring of accounting fraud risk</span></a></h3>
+    <p><span lang="vi">Tạp chí Quản lý nhà nước. Đồng tác giả.</span><span lang="en">State Management Review (in Vietnamese). Co-author.</span></p></div></div>
+  <div class="ent"><span>04/2026</span><div>
+    <h3>A Conceptual Framework for Using Large Language Models to Extract Financial Report Information and Support Accounting Fraud Risk Screening</h3>
+    <p><span lang="vi">Kỷ yếu Hội nghị khoa học sinh viên cấp trường, Học viện Tài chính. Đồng tác giả.</span><span lang="en">Student Scientific Conference Proceedings, Academy of Finance (university level). Co-author.</span></p></div></div>
+  <div class="ent"><span><span lang="vi">Đang thực hiện</span><span lang="en">In progress</span></span><div>
+    <h3>Artificial Intelligence in Accounting and Auditing: A Bibliometric and Thematic Review of ASEAN-Affiliated Research and Implications for Vietnam</h3>
+    <p><span lang="vi">Tóm tắt đã được hội thảo iCDID 2027 chấp nhận. Bài toàn văn đang hoàn thiện, đồng tác giả Lê Thị Trang Linh.</span><span lang="en">Abstract accepted by the iCDID 2027 conference. Full paper in preparation with co-author Le Thi Trang Linh.</span></p></div></div>
+</div></section>
+
+<section class="band" id="experience"><div class="in">
+  <h2><span lang="vi">Hoạt động và giải thưởng</span><span lang="en">Experience and awards</span></h2>
+  <div class="ent"><span>09/2024 – <span lang="vi">nay</span><span lang="en">present</span></span><div>
+    <h3><span lang="vi">Thành viên kỹ thuật, Ban Phát thanh Học viện Tài chính</span><span lang="en">Technical member, Academy of Finance Broadcasting Unit</span></h3>
+    <p><span lang="vi">Vận hành livestream cho các sự kiện lớn của trường như Festival Chuyển đổi số và S‑Fin Fest, phục vụ cộng đồng hơn 100.000 người theo dõi.</span><span lang="en">Run livestreams for major campus events such as the Digital Transformation Festival and S‑Fin Fest, for a community of more than 100,000 followers.</span></p></div></div>
+  <div class="ent"><span>03/2026 – 07/2026</span><div>
+    <h3><span lang="vi">Trưởng nhóm marketing và nội dung, Trung tâm Anh ngữ Linh Vũ</span><span lang="en">Marketing and content lead, Linh Vu English Center</span></h3>
+    <p><span lang="vi">Phân tích hiệu quả bài đăng Facebook và ưu tiên dạng nội dung hợp với học viên tiềm năng, góp phần tăng 25% lượt tương tác trung bình mỗi bài.</span><span lang="en">Analysed Facebook post performance and prioritised formats for prospective students, helping increase average interactions per post by 25%.</span></p></div></div>
+  <div class="ent"><span>11/2026</span><div><h3><span lang="vi">Đại sứ thương hiệu, chương trình Future VPBanker, VPBank</span><span lang="en">Brand Ambassador, Future VPBanker programme, VPBank</span></h3>
+    <p><span lang="vi">Được chọn qua vòng video giới thiệu và vòng giải tình huống kinh doanh theo nhóm.</span><span lang="en">Selected through a video pitch and a group business-case round.</span></p></div></div>
+  <div class="ent"><span>2026</span><div><h3><span lang="vi">Giải Nhất cuộc thi sáng tạo video, Coca-Cola và Báo Tiền Phong đồng tổ chức</span><span lang="en">First Prize, Creative Video Competition, co-organised by Coca-Cola and Tien Phong Newspaper</span></h3></div></div>
+  <div class="ent"><span>2026</span><div><h3><span lang="vi">Giải Nhì Festival Chuyển đổi số, Học viện Tài chính</span><span lang="en">Runner-up, Digital Transformation Festival, Academy of Finance</span></h3></div></div>
+  <div class="ent"><span>2025 – 2026</span><div><h3><span lang="vi">Học bổng Khuyến khích học tập (Học viện Tài chính) và học bổng Chắp cánh ước mơ (Sacombank)</span><span lang="en">Academic Encouragement Scholarship (Academy of Finance) and Nurturing Dreams Scholarship (Sacombank)</span></h3></div></div>
+</div></section>
+
+<section class="band ledger" id="about"><div class="in me">
+  <div>
+    <h2><span lang="vi">Về tôi</span><span lang="en">About me</span></h2>
+    <p><span lang="vi">Tôi học Tin học Tài chính – Kế toán từ năm 2024, dự kiến tốt nghiệp tháng 6/2028, GPA hiện tại 3,70/4,0. Ngành này đặt tôi ở giữa hai việc: hiểu một báo cáo tài chính nói gì, và viết mã để đọc hàng nghìn báo cáo.</span><span lang="en">I have studied Financial and Accounting Informatics since 2024 and expect to graduate in June 2028, with a current GPA of 3.70/4.0. The degree puts me between two jobs: understanding what a financial statement says, and writing the code that reads thousands of them.</span></p>
+    <p><span lang="vi">Ngoài giờ học, tôi quay và dựng video. Dữ liệu và video có một điểm chung: phải bỏ đi rất nhiều để người xem hiểu đúng điều quan trọng.</span><span lang="en">Outside class I shoot and edit video. Data and video have one thing in common: you cut a great deal so that people understand the part that matters.</span></p>
+  </div>
+  <dl>
+    <div><dt><span lang="vi">Dữ liệu</span><span lang="en">Data</span></dt><dd>SQL, Python (pandas), dbt, DuckDB, Power BI, Excel, EViews</dd></div>
+    <div><dt><span lang="vi">Tài chính và nghiệp vụ</span><span lang="en">Finance and business analysis</span></dt><dd><span lang="vi">Phân tích báo cáo tài chính, chỉ số rủi ro, viết yêu cầu nghiệp vụ, mô tả quy trình</span><span lang="en">Financial statement analysis, risk ratios, business requirements, process mapping</span></dd></div>
+    <div><dt>Video</dt><dd>Premiere Pro, After Effects, DaVinci Resolve</dd></div>
+    <div><dt><span lang="vi">Ngôn ngữ</span><span lang="en">Languages</span></dt><dd><span lang="vi">Tiếng Việt (bản ngữ), tiếng Anh (dùng được trong công việc)</span><span lang="en">Vietnamese (native), English (working proficiency)</span></dd></div>
+  </dl>
+</div></section>
+</main>
+
+<footer class="band end"><div class="in">
+  <h2><span lang="vi">Liên hệ</span><span lang="en">Contact</span></h2>
+  <p><span lang="vi">Nếu bạn đang tuyển thực tập sinh hoặc muốn góp ý cho FinReport, hãy viết cho tôi.</span><span lang="en">If you are hiring interns, or have feedback on FinReport, please write to me.</span></p>
+  <div class="act"><a href="mailto:lequyduonqq@gmail.com">lequyduonqq@gmail.com</a><a href="https://github.com/yuonq">github.com/yuonq</a></div>
+</div></footer>
+
+<script>
+{
+const R='https://github.com/yuonq/finreport-intelligence/blob/main/';
+// [vi, en] per block; {figure|source text|path in the repository}
+const S=[
+ {h:['Tính lại, không tin sẵn','Recompute, don’t assume'],
+  t:['Hệ thống tính lại {23 chỉ số|Danh sách chỉ số và công thức nằm trong engine.|finreport/metrics.py} từ báo cáo gốc và phát cảnh báo từ 17 tín hiệu rủi ro. Mỗi cảnh báo dẫn về đúng ô dữ liệu đã tạo ra nó.',
+     'The engine recomputes {23 ratios|The ratios and their formulas are in the engine.|finreport/metrics.py} from the original statements and raises alerts from 17 risk signals. Each alert links back to the cells that caused it.']},
+ {h:['Thử với kết quả thật','Tested against real outcomes'],
+  t:['Tôi đối chiếu với thông báo của HOSE và HNX trên {837 năm-doanh nghiệp|279 doanh nghiệp, mỗi doanh nghiệp 3 năm. Cách làm và giới hạn được ghi trong nghiên cứu tình huống.|docs/case-study.md}. Ngưỡng cảnh báo chỉnh trên dữ liệu giả lập không dùng được cho doanh nghiệp thật.',
+     'I compared the alerts with HOSE and HNX notices on {837 company-years|279 companies, 3 years each. The method and its limits are in the case study.|docs/case-study.md}. Thresholds tuned on synthetic data did not work on real companies.']},
+ {h:['Sửa sản phẩm theo kết quả','The result changed the product'],
+  t:['App giờ xem tín hiệu lỗ trước, rồi mới xếp hạng nhóm đang có lãi. Trên khoảng 1.000 doanh nghiệp mới, phần xếp hạng này đạt {AUC 0,64–0,66|AUC 0,5 là đoán ngẫu nhiên, 1,0 là hoàn hảo, nên đây là mức khiêm tốn. Kế hoạch kiểm định được công bố trước khi chạy.|docs/round4-results.md}: tốt hơn ngẫu nhiên, nhưng còn khiêm tốn.',
+     'The app now checks for losses first, then ranks the profitable companies. On about 1,000 new companies that ranking reached {AUC 0.64–0.66|AUC 0.5 is guessing and 1.0 is perfect, so this is modest. The test plan was committed before the test ran.|docs/round4-results.md}: better than chance, but modest.']},
+ {h:['Kho dữ liệu tự kiểm tra','A warehouse that checks itself'],
+  t:['Dữ liệu của 1.310 doanh nghiệp được gộp vào một kho chung và chạy qua 66 phép kiểm tra. Chúng tìm ra {340 chỗ lệch|Ví dụ: tổng tài sản không bằng nợ phải trả cộng vốn chủ sở hữu. Từng chỗ lệch được liệt kê kèm độ lớn.|warehouse/README.md} trong số liệu nguồn. Tôi ghi lại từng chỗ, không tự sửa số.',
+     'Data on 1,310 companies goes into one warehouse and through 66 tests. They found {340 mismatches|For example, total assets not equal to liabilities plus equity. Each one is listed with its size.|warehouse/README.md} in the source figures. I list every one and never alter the numbers.']}];
+const box=document.getElementById('story');let k=0;
+const el=(t,p={})=>Object.assign(document.createElement(t),p);
+for(const s of S){const d=el('div');
+ for(const [i,l] of ['vi','en'].entries()){const w=el('div',{lang:l}),p=el('p');w.append(el('h3',{textContent:s.h[i]}),p);
+  const [a,m,z]=s.t[i].split(/[{}]/),[num,src,path]=m.split('|'),id='src'+k++;
+  const b=el('button',{type:'button',className:'n',id:'n-'+id,textContent:num}),o=el('span',{className:'src',id,hidden:true});
+  b.setAttribute('aria-expanded','false');b.setAttribute('aria-controls',id);
+  o.append(src+' ',el('a',{href:R+path,textContent:i?'Open the source':'Mở nguồn'}));
+  b.onclick=()=>{o.hidden=!o.hidden;b.setAttribute('aria-expanded',String(!o.hidden))};
+  const c=el('span',{textContent:z[0]});c.prepend(b);c.style.whiteSpace='nowrap';p.append(a,c,z.slice(1));w.append(o);d.append(w)}
+ box.append(d)}
+const bs=document.querySelectorAll('.lang button');
+const set=l=>{document.documentElement.lang=l;for(const b of bs)b.setAttribute('aria-pressed',String(b.dataset.l===l))};
+for(const b of bs)b.onclick=()=>{set(b.dataset.l);const u=new URL(location);u.searchParams.set('lang',b.dataset.l);try{history.replaceState(null,'',u)}catch{}};
+set(document.documentElement.lang);
+}
+</script>
+</body>
+</html>
