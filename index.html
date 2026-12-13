@@ -15,33 +15,42 @@
 <link rel="stylesheet" href="fonts/fonts.css">
 <script>{const d=document.documentElement,q=new URLSearchParams(location.search).get('lang');d.classList.add('js');if(q==='en'||q==='vi')d.lang=q}</script>
 <style>
-:root{--ink:#16231c;--g:#0f7a41;--line:#e3e8e5;--edge:#c9d1cc;--bar:#f1f4f2;--soft:#55635b;--red:#f0523d;--sun:#ffc62e;--blue:#2a62f0;--top:74px;--tabs:50px;--side:max(5vw,18px)}
+:root{--ink:#16231c;--g:#0f7a41;--line:#e3e8e5;--edge:#c9d1cc;--bar:#f1f4f2;--soft:#55635b;--red:#f0523d;--sun:#ffc62e;--blue:#2a62f0;--top:112px;--tabs:0px;--side:max(5vw,18px)}
 *{box-sizing:border-box;min-width:0}
-html{scroll-padding-top:var(--top);-webkit-text-size-adjust:100%}
+html{-webkit-text-size-adjust:100%;overflow-y:scroll;scroll-padding-top:var(--top)}
 html[lang=vi] [lang=en],html[lang=en] [lang=vi]{display:none!important}
-body{margin:0;color:var(--ink);font:17px/1.6 "Be Vietnam Pro","Segoe UI",sans-serif;background:#fff linear-gradient(var(--line) 1px,transparent 1px) 0 73px/100% 36px;overflow-x:clip;padding-bottom:var(--tabs)}
+body{margin:0;color:var(--ink);font:17px/1.6 "Be Vietnam Pro","Segoe UI",sans-serif;background:#fff linear-gradient(var(--line) 1px,transparent 1px) 0 calc(var(--top) - 1px)/100% 36px;overflow-x:clip;padding:var(--top) 0 var(--tabs)}
 body::before{content:"";position:fixed;inset:0;z-index:-1;background:linear-gradient(90deg,var(--line) 1px,transparent 1px) 39px 0/112px 100%}
 h1,h2,h3,p,dl,dd,figure,ul{margin:0}ul{padding:0;list-style:none}
 h1,h2,h3{font-family:Phudu,"Be Vietnam Pro",sans-serif;font-weight:800;line-height:1.06;text-wrap:balance}
 a{color:inherit;text-underline-offset:.2em}button{font:inherit;color:inherit;cursor:pointer}
 :focus-visible{outline:3px solid var(--blue);outline-offset:3px}
 
-/* Spreadsheet frame */
-.fx{position:fixed;z-index:9;inset:0 0 auto;height:44px;display:flex;background:#fff;border-bottom:1px solid var(--edge);font-size:15px}
+/* Menu and spreadsheet frame */
+header{position:fixed;z-index:9;inset:0 0 auto;background:#fff}
+.nav{height:52px;display:flex;align-items:stretch;border-bottom:1px solid var(--edge)}
+.logo{display:grid;place-items:center;padding:0 22px;font:900 25px/1 Phudu,sans-serif;text-decoration:none;color:var(--g)}
+.tabs{display:flex;flex:1}
+.tabs a{display:flex;align-items:center;padding:0 20px;text-decoration:none;white-space:nowrap;font-weight:600;font-size:16px}
+.tabs a:hover{background:var(--bar)}.tabs a[aria-current]{background:var(--g);color:#fff}
+.nav button,.nav .cta{align-self:center;height:38px;padding:0 16px;font-size:15px;font-weight:600;white-space:nowrap}
+.nav button{border:0;background:none}.nav button:hover{text-decoration:underline}
+.nav .cta{display:grid;place-items:center;margin:0 14px 0 4px;padding:0 20px;background:var(--ink);color:#fff;text-decoration:none}.nav .cta:hover,.nav .cta[aria-current]{background:var(--g)}
+.nav :focus-visible{outline-offset:-3px}.tabs a[aria-current]:focus-visible,.nav .cta:focus-visible{outline-color:#fff}
+.fx{height:34px;display:flex;border-bottom:1px solid var(--edge);font-size:15px}
 .fx b{flex:0 0 72px;display:grid;place-items:center;border-right:1px solid var(--edge);font-weight:600}
 .fx i{padding:0 14px;display:grid;place-items:center;color:var(--g);font-weight:700}
 #fx{flex:1;align-self:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding-right:12px}
-.fx button{border:0;border-left:1px solid var(--edge);background:#fff;padding:0 16px;font-weight:600;white-space:nowrap}.fx button:hover{background:var(--bar)}
-.fx a{display:grid;place-items:center;padding:0 20px;background:var(--g);color:#fff;font-weight:600;text-decoration:none;white-space:nowrap}
-.fx :focus-visible,.tabs :focus-visible{outline-offset:-4px}.fx a:focus-visible{outline-color:#fff}
-.cols{position:fixed;z-index:8;top:44px;left:0;right:0;height:30px;display:flex;background:var(--bar);border-bottom:1px solid var(--edge);overflow:hidden;font-size:13px;color:var(--soft);padding-left:39px}
+.cols{height:26px;display:flex;background:var(--bar);border-bottom:1px solid var(--edge);overflow:hidden;font-size:13px;color:var(--soft);padding-left:39px}
 .cols span{flex:0 0 112px;display:grid;place-items:center;border-left:1px solid #d5dcd8}
-.tabs{position:fixed;z-index:9;inset:auto 0 0;height:var(--tabs);display:flex;gap:2px;background:var(--bar);border-top:1px solid var(--edge);padding:0 max(2vw,8px);overflow-x:auto;scrollbar-width:none}
-.tabs a{display:flex;align-items:center;padding:0 20px;text-decoration:none;white-space:nowrap;font-size:15px}
-.tabs a:hover{background:#fff}.tabs a[aria-current]{background:#fff;color:var(--g);font-weight:600;box-shadow:inset 0 -4px var(--g)}
+
+/* One view at a time */
+main>section{min-height:calc(100svh - var(--top) - var(--tabs))}main>section:focus{outline:none}
+.js main>section:not(.on){display:none}
+.js main>.on{animation:open .4s cubic-bezier(.2,.8,.3,1)}@keyframes open{from{opacity:0;transform:translateY(18px)}}
 
 /* Intro */
-.hero{min-height:calc(100svh - var(--tabs));display:grid;place-content:center;justify-items:center;text-align:center;padding:100px 18px 50px;position:relative;overflow:clip}
+.hero{display:grid;place-content:center;justify-items:center;text-align:center;padding:50px 18px;position:relative;overflow:clip}
 .hi{font:30px/1.2 "Patrick Hand",cursive;background:#fff;padding:0 10px}
 .cell{position:relative;margin:14px 0 24px;border:4px solid var(--g);background:#fff;padding:.1em .28em .14em;font-size:clamp(46px,11vw,150px)}
 .cell h1{font-size:1em;letter-spacing:-.01em;white-space:nowrap;min-height:1.06em}
@@ -51,23 +60,24 @@ a{color:inherit;text-underline-offset:.2em}button{font:inherit;color:inherit;cur
 .tag{position:absolute;color:#fff;background:var(--c);padding:9px 18px;border-radius:4px 20px 20px 20px;font-weight:600;transition:transform .5s cubic-bezier(.2,.8,.3,1)}
 .tag::before{content:"";position:absolute;left:-17px;top:-19px;border:11px solid transparent;border-top-color:var(--c);border-left-color:var(--c)}
 
+.hero .go{justify-content:center;margin-top:26px}
 .go{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
 .go a{min-height:48px;display:inline-flex;align-items:center;padding:0 20px;background:var(--ink);color:#fff;font-weight:600;text-decoration:none}
 .go a+a{background:#fff;color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}.go a:hover{text-decoration:underline}
 
 /* FinReport story */
-.js .fin{height:480vh}
-.pin{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;padding:24px var(--side);align-items:center;max-width:1320px;margin:auto}
-.js .pin{position:sticky;top:var(--top);height:calc(100svh - var(--top) - var(--tabs))}
-.plot{position:relative;align-self:stretch}.plot canvas{position:absolute;inset:-20px -18px;width:calc(100% + 36px);height:calc(100% + 40px)}
+.pin{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px 56px;padding:36px var(--side) 40px;max-width:1320px;margin:auto;align-items:center;min-height:calc(100svh - var(--top) - var(--tabs))}
+.plot{position:relative;align-self:stretch;min-height:340px}.plot canvas{position:absolute;inset:-20px -18px;width:calc(100% + 36px);height:calc(100% + 40px)}
 .steps{display:grid;gap:40px}.steps>div{background:#fff;padding:8px 0}
-.js .steps>div{grid-area:1/1;align-self:center;opacity:0;visibility:hidden;transform:translateY(22px);transition:.35s}.js .steps>.on{opacity:1;visibility:visible;transform:none}
-.steps h2{font-size:clamp(30px,4.2vw,60px)}.steps p{margin-top:16px;max-width:46ch}
+.js .steps>div{grid-area:1/1;opacity:0;visibility:hidden;transform:translateY(14px);transition:opacity .3s,transform .3s}.js .steps>.on{opacity:1;visibility:visible;transform:none}
+.pick{display:none}.js .pick{display:flex;flex-wrap:wrap;gap:0;margin-bottom:22px}
+.pick button{border:2px solid var(--g);margin-right:-2px;background:#fff;padding:9px 16px;font-weight:600;font-size:15px}.pick button:hover{background:#dcf1e5}.pick button[aria-pressed=true]{background:var(--g);color:#fff}
+.steps h2{font-size:clamp(30px,3.9vw,54px)}.steps p{margin-top:16px;max-width:46ch}
 .k{display:inline-block;width:14px;height:14px;background:var(--c);margin-right:8px;vertical-align:-2px}.key span+.k{margin-left:16px}
 dl{display:grid;gap:12px;margin-top:18px}dt{font-weight:700;color:var(--g)}
 
 /* FinReport detail */
-.wrap{max-width:1320px;margin:auto;padding:90px var(--side) 40px}
+.wrap{max-width:1320px;margin:auto;padding:48px var(--side) 64px}
 .wrap>h2{font-size:clamp(38px,5.6vw,78px);background:#fff;width:fit-content;padding-right:.2em}
 .wrap>h2+p{margin-top:12px;background:#fff;width:fit-content;max-width:62ch}
 .shot{margin-top:36px}.shot img{display:block;width:100%;height:auto;border:4px solid var(--g)}
@@ -77,11 +87,12 @@ figcaption{margin-top:10px;color:var(--soft);font-size:15px;background:#fff;max-
 .n{border:0;background:#dcf1e5;color:#0a5a30;font-weight:600;padding:2px 7px;box-shadow:inset 0 0 0 2px var(--g);line-height:1.35}.n:hover,.n[aria-expanded=true]{background:var(--g);color:#fff}
 .src{display:block;margin-top:14px;padding:12px 14px;background:#dcf1e5;font-size:15px}.src[hidden]{display:none}
 
-/* Sheets that stack while scrolling */
-.sheets{margin-top:48px}
-.sh{margin-bottom:56px;color:var(--t);filter:drop-shadow(0 -2px 0 #fff)}.stack .sh{position:sticky;top:calc(var(--top) + 16px + var(--i)*50px)}
-.sh>span{display:block;width:fit-content;margin-left:calc(var(--i)*min(190px,28%));background:var(--c);padding:12px 24px 10px;font-weight:700;border-radius:8px 8px 0 0}
-.sh>div{background:var(--c);min-height:380px;display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:36px;padding:38px 44px;align-items:center}
+/* Folders */
+.folders{margin-top:34px}
+.ftabs{display:none}.js .ftabs{display:flex;gap:6px}
+.ftabs button{border:0;background:var(--c);color:var(--t);font-weight:700;padding:13px 28px 11px;border-radius:8px 8px 0 0;transition:padding .2s}.ftabs button[aria-pressed=true]{padding-bottom:21px;margin-top:-10px}.ftabs button:not([aria-pressed=true]):hover{padding-bottom:16px;margin-top:-5px}
+.sh{background:var(--c);color:var(--t);min-height:min(470px,calc(100svh - 330px));display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:36px;padding:38px 44px;align-items:center}
+.js .sh:not(.on){display:none}.js .sh.on>*{animation:open .4s cubic-bezier(.2,.8,.3,1)}
 .sh h3{font-size:clamp(28px,3.4vw,48px)}.sh li{margin-top:18px;max-width:62ch}.sh li b{display:block;font-weight:600}
 .sh :focus-visible{outline-color:currentColor}
 .big{font:900 clamp(56px,8vw,120px)/.9 Phudu,sans-serif;text-align:center}.big svg{width:min(100%,250px);display:block;margin:auto}
@@ -90,39 +101,46 @@ figcaption{margin-top:10px;color:var(--soft);font-size:15px;background:#fff;max-
 .me>div{background:#fff;font-size:18px}.me>div p+p{margin-top:16px}
 table{width:100%;border-collapse:collapse;background:#fff}th,td{border:1px solid var(--edge);padding:11px 14px;text-align:left;vertical-align:top}th{background:var(--bar);font-weight:600;width:34%}
 
-.end{margin-top:60px;background:var(--g);color:#fff;padding:96px var(--side) 110px;text-align:center}
+.end{display:grid;place-content:center;background:var(--g);color:#fff;padding:60px var(--side);text-align:center}
 .end h2{font-size:clamp(44px,9vw,124px)}.end p{text-wrap:balance;margin:20px auto 0;max-width:48ch;font-size:19px}.end .go{justify-content:center;margin-top:28px}
 .end .go a{background:#fff;color:var(--ink)}.end .go a+a{background:none;color:#fff;box-shadow:inset 0 0 0 2px #fff}.end :focus-visible{outline-color:#fff}
 
 @media(max-width:820px){
-.fx i{display:none}.fx b{flex-basis:50px}#fx{padding-left:12px}.fx button{padding:0 13px}.fx a{padding:0 14px}.tabs a{padding:0 13px}
+:root{--top:82px;--tabs:54px}
+.nav{height:48px}.logo{padding:0 18px;margin-right:auto}.nav .cta{margin-right:12px}.cols{display:none}
+.tabs{position:fixed;inset:auto 0 0;height:54px;background:#fff;border-top:1px solid var(--edge)}.tabs a{flex:1 1 auto;justify-content:center;padding:0 6px;font-size:15px}
+.fx b{flex-basis:50px}
 .tags{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:26px}.tag{position:static;border-radius:20px;padding:7px 15px;font-size:15px}.tag::before{display:none}.hero .intro{font-size:17px}
-.pin{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(110px,1fr) auto;gap:10px;padding-block:12px}.steps h2{font-size:28px}.steps p{margin-top:10px;font-size:16px}.js .steps>div{align-self:start}
-dl{gap:5px;margin-top:8px;font-size:15px;line-height:1.45}.steps .go{margin-top:12px;gap:8px}.steps .go a{padding:0 14px;font-size:15px}
-.wrap{padding-top:64px}.grid,.me{grid-template-columns:minmax(0,1fr)}.grid>div{padding:22px 18px}.me{gap:32px}
-.sh>div{grid-template-columns:minmax(0,1fr);gap:22px;padding:26px 20px;min-height:0}.sh>span{padding-inline:14px;font-size:15px}.sh li{font-size:16px;margin-top:14px}.big{text-align:left}.big svg{width:96px;margin:0}
+.pin{grid-template-columns:minmax(0,1fr);align-content:start;gap:16px;padding-block:18px 30px}.plot{min-height:0;height:min(290px,38svh);order:1}.side{order:2}.steps h2{font-size:28px}.steps p{margin-top:10px;font-size:16px}
+.pick{margin-bottom:12px}.pick button{flex:1 1 auto;padding:9px 6px;font-size:14px}
+dl{gap:8px;margin-top:10px;font-size:16px;line-height:1.5}
+.wrap{padding-block:34px 48px}.grid,.me{grid-template-columns:minmax(0,1fr)}.grid>div{padding:22px 18px}.me{gap:32px}
+.ftabs button{padding-inline:15px;font-size:15px}.sh{grid-template-columns:minmax(0,1fr);gap:22px;padding:28px 20px;min-height:0}.sh li{font-size:16px;margin-top:14px}.big{text-align:left}.big svg{width:96px;margin:0}
 }
-@media(max-width:820px) and (max-height:720px){.steps h2{font-size:24px}.steps .tools{display:none}.pin{grid-template-rows:minmax(150px,1fr) auto}}
-@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 </head>
 <body>
 <header>
-<div class="fx"><b id="ref" aria-hidden="true">B2</b><i aria-hidden="true">fx</i><span id="fx" aria-hidden="true">="Lê Quý Dương"</span><button type="button" id="lang"><span lang="vi">English</span><span lang="en">Tiếng Việt</span></button><a href="#lien-he"><span lang="vi">Liên hệ</span><span lang="en">Contact</span></a></div>
+<div class="nav"><a class="logo" href="#gioi-thieu">Dương</a>
+<nav class="tabs" aria-label="Menu"><a href="#gioi-thieu"><span lang="vi">Trang chủ</span><span lang="en">Home</span></a><a href="#finreport">FinReport</a><a href="#viec-khac"><span lang="vi">Việc khác</span><span lang="en">Other work</span></a><a href="#ve-minh"><span lang="vi">Về mình</span><span lang="en">About</span></a></nav>
+<button type="button" id="lang"><span lang="vi">English</span><span lang="en">Tiếng Việt</span></button><a class="cta" href="#lien-he"><span lang="vi">Liên hệ</span><span lang="en">Contact</span></a></div>
+<div class="fx" aria-hidden="true"><b id="ref">B2</b><i>fx</i><span id="fx">="Lê Quý Dương"</span></div>
 <div class="cols" id="cols" aria-hidden="true"></div>
 </header>
-<nav class="tabs" aria-label="Menu"><a href="#gioi-thieu"><span lang="vi">Giới thiệu</span><span lang="en">Intro</span></a><a href="#finreport">FinReport</a><a href="#viec-khac"><span lang="vi">Việc khác</span><span lang="en">Other work</span></a><a href="#ve-minh"><span lang="vi">Về mình</span><span lang="en">About</span></a></nav>
 
 <main>
 <section class="hero" id="gioi-thieu" data-ref="B2" data-vi='="Lê Quý Dương"' data-en='="Lê Quý Dương"'>
   <p class="hi"><span lang="vi">Chào, mình là</span><span lang="en">Hi, I’m</span></p>
   <div class="cell"><h1>Lê Quý Dương</h1></div>
   <p class="intro"><span lang="vi">Sinh viên Tin học Tài chính – Kế toán, Học viện Tài chính. Mình đọc báo cáo tài chính bằng dữ liệu, và kể chuyện bằng video.</span><span lang="en">Financial and Accounting Informatics student at the Academy of Finance, Hanoi. I read financial statements with data, and tell stories with video.</span></p>
-  <div class="tags"><span class="tag" data-d="26" style="--c:var(--blue);left:9%;top:25%"><span lang="vi">Phân tích dữ liệu</span><span lang="en">Data analysis</span></span><span class="tag" data-d="-34" style="--c:#c8321e;right:9%;top:22%"><span lang="vi">Dựng video</span><span lang="en">Video editing</span></span><span class="tag" data-d="44" style="--c:var(--ink);right:6%;bottom:9%"><span lang="vi">Tài chính – kế toán</span><span lang="en">Finance and accounting</span></span></div>
+  <div class="go"><a href="#finreport"><span lang="vi">Xem dự án FinReport</span><span lang="en">See the FinReport project</span></a><a href="#ve-minh"><span lang="vi">Về mình</span><span lang="en">About me</span></a></div>
+  <div class="tags"><span class="tag" data-d="26" style="--c:var(--blue);left:8%;top:9%"><span lang="vi">Phân tích dữ liệu</span><span lang="en">Data analysis</span></span><span class="tag" data-d="-34" style="--c:#c8321e;right:8%;top:7%"><span lang="vi">Dựng video</span><span lang="en">Video editing</span></span><span class="tag" data-d="44" style="--c:var(--ink);right:6%;bottom:9%"><span lang="vi">Tài chính – kế toán</span><span lang="en">Finance and accounting</span></span></div>
 </section>
 
-<section class="fin" id="finreport"><div class="pin">
+<section id="finreport"><div class="pin">
   <div class="plot"><canvas id="cv" aria-hidden="true"></canvas></div>
+  <div class="side"><div class="pick" id="pick"><button type="button"><span lang="vi">Câu hỏi</span><span lang="en">Question</span></button><button type="button"><span lang="vi">Lần đầu</span><span lang="en">First try</span></button><button type="button"><span lang="vi">Cách tốt hơn</span><span lang="en">Better way</span></button><button type="button"><span lang="vi">Dự án</span><span lang="en">Project</span></button></div>
   <div class="steps">
     <div data-ref="C5" data-vi='=COUNTIF(ho_so;"bị cảnh báo") = 78' data-en='=COUNTIF(records;"warned") = 78'><h2><span lang="vi">Doanh nghiệp nào sắp gặp rắc rối?</span><span lang="en">Which companies are heading for trouble?</span></h2>
       <p><span lang="vi">Mỗi ô là hồ sơ của một doanh nghiệp niêm yết trong một năm. Có 837 ô.</span><span lang="en">Each square is one listed company in one year. There are 837.</span></p>
@@ -135,34 +153,34 @@ dl{gap:5px;margin-top:8px;font-size:15px;line-height:1.45}.steps .go{margin-top:
       <p><span lang="vi">Mình công bố kết quả này rồi thiết kế lại sản phẩm.</span><span lang="en">I published the result and redesigned the product.</span></p></div>
     <div data-ref="F5" data-vi='="FinReport Intelligence"' data-en='="FinReport Intelligence"'><h2>FinReport</h2>
       <dl><div><dt><span lang="vi">Bài toán</span><span lang="en">Problem</span></dt><dd><span lang="vi">Người làm tín dụng phải đối chiếu nhiều báo cáo bằng tay, dễ bỏ sót dấu hiệu rủi ro.</span><span lang="en">Credit analysts compare many statements by hand, and early warning signs are easy to miss.</span></dd></div>
-      <div class="tools"><dt><span lang="vi">Công cụ</span><span lang="en">Tools</span></dt><dd>Python, SQL, dbt, DuckDB, Power BI, Streamlit</dd></div>
+      <div><dt><span lang="vi">Vai trò</span><span lang="en">My role</span></dt><dd><span lang="vi">Bắt đầu từ một cuộc thi theo nhóm, mình tham gia hầu hết các công đoạn. Sau đó mình tự phát triển tiếp thành dự án cá nhân.</span><span lang="en">It began as a team competition entry, where I worked on most stages. I then took it further on my own.</span></dd></div>
+      <div><dt><span lang="vi">Công cụ</span><span lang="en">Tools</span></dt><dd>Python, SQL, dbt, DuckDB, Power BI, Streamlit</dd></div>
       <div><dt><span lang="vi">Kết quả</span><span lang="en">Result</span></dt><dd><span lang="vi">Thử trên 279 doanh nghiệp thật, rồi sửa sản phẩm theo kết quả. 09/2026 – 12/2026.</span><span lang="en">Tested on 279 real companies, then changed to fit what the test showed. 09/2026 – 12/2026.</span></dd></div></dl>
       <div class="go"><a href="https://finreport-intelligence-djnueebdxvjjec4gkovzrd.streamlit.app/"><span lang="vi">Mở bản demo</span><span lang="en">Open the demo</span></a><a href="https://github.com/yuonq/finreport-intelligence"><span lang="vi">Xem mã nguồn</span><span lang="en">View the code</span></a></div></div>
-  </div>
-</div></section>
-
-<section class="wrap" data-tab="finreport" data-ref="B20" data-vi='=MỞ("FinReport";"chi tiết")' data-en='=OPEN("FinReport";"details")'>
+  </div></div>
+</div>
+<div class="wrap">
   <h2><span lang="vi">Bên trong FinReport</span><span lang="en">Inside FinReport</span></h2>
   <p><span lang="vi">Bấm vào ô màu xanh để xem con số đó từ đâu ra.</span><span lang="en">Select a green cell to see where its number comes from.</span></p>
   <div class="grid" id="story"></div>
   <figure class="shot"><img lang="vi" src="img/finreport-vi.webp" width="1600" height="1000" loading="lazy" alt="Màn hình Tổng quan ngành của FinReport: bản đồ mức cảnh báo theo doanh nghiệp và năm"><img lang="en" src="img/finreport-en.webp" width="1600" height="1000" loading="lazy" alt="FinReport industry overview: a map of alert levels by company and year">
   <figcaption><span lang="vi">Màn hình Tổng quan ngành, với dữ liệu giả lập của 12 doanh nghiệp hư cấu. Demo chạy trên máy chủ miễn phí: nếu app đang ngủ, bấm nút đánh thức và chờ vài phút.</span><span lang="en">The industry overview, shown with synthetic data for 12 fictional companies. The demo runs on free hosting: if it is asleep, select the wake-up button and allow a few minutes.</span></figcaption></figure>
-</section>
+</div></section>
 
 <section class="wrap" id="viec-khac" data-ref="B40" data-vi="=SORT(viec_da_lam;nam;giảm)" data-en="=SORT(work;year;descending)">
   <h2><span lang="vi">Những việc khác</span><span lang="en">Other work</span></h2>
-  <div class="sheets" id="sheets">
-  <article class="sh" style="--i:0;--c:var(--blue);--t:#fff"><span><span lang="vi">Nghiên cứu</span><span lang="en">Research</span></span><div><div><h3><span lang="vi">AI trong kế toán</span><span lang="en">AI in accounting</span></h3><ul>
+  <div class="folders" id="folders"><div class="ftabs"><button type="button" style="--c:var(--blue);--t:#fff"><span lang="vi">Nghiên cứu</span><span lang="en">Research</span></button><button type="button" style="--c:var(--sun);--t:#16231c">Marketing</button><button type="button" style="--c:var(--red);--t:#16231c">Video</button></div>
+  <article class="sh" style="--c:var(--blue);--t:#fff"><div><h3><span lang="vi">AI trong kế toán</span><span lang="en">AI in accounting</span></h3><ul>
     <li><b><a href="https://www.quanlynhanuoc.vn/2026/11/25/lien-thong-du-lieu-phuc-vu-giam-sat-rui-ro-gian-lan-ke-toan-bang-tri-tue-nhan-tao/"><span lang="vi">Liên thông dữ liệu phục vụ giám sát rủi ro gian lận kế toán bằng trí tuệ nhân tạo</span><span lang="en">Data interconnection for AI-based monitoring of accounting fraud risk</span></a></b><span lang="vi">Đồng tác giả, Tạp chí Quản lý nhà nước, 11/2026</span><span lang="en">Co-author, State Management Review (in Vietnamese), 11/2026</span></li>
     <li><b><span lang="vi">Dùng mô hình ngôn ngữ lớn để trích xuất báo cáo tài chính và sàng lọc rủi ro gian lận</span><span lang="en">Using large language models to extract financial report data and screen for fraud risk</span></b><span lang="vi">Đồng tác giả, hội nghị khoa học sinh viên cấp trường, 04/2026</span><span lang="en">Co-author, university-level student conference, 04/2026</span></li>
     <li><b><span lang="vi">AI trong kế toán và kiểm toán: tổng quan nghiên cứu ở ASEAN</span><span lang="en">AI in accounting and auditing: a review of ASEAN research</span></b><span lang="vi">Tóm tắt được iCDID 2027 chấp nhận, đang viết toàn văn cùng Lê Thị Trang Linh</span><span lang="en">Abstract accepted by iCDID 2027, full paper in progress with Le Thi Trang Linh</span></li></ul></div>
-    <div class="big" aria-hidden="true"><svg viewBox="0 0 200 170" fill="none" stroke="#fff" stroke-width="9" stroke-linejoin="round"><path d="M100 34C76 14 40 12 12 20v122c28-8 64-6 88 14 24-20 60-22 88-14V20c-28-8-64-6-88 14zM100 34v122"/><path d="M34 52c16-3 30-1 44 6M34 82c16-3 30-1 44 6M166 52c-16-3-30-1-44 6M166 82c-16-3-30-1-44 6" stroke="#ffc62e"/></svg></div></div></article>
-  <article class="sh" style="--i:1;--c:var(--sun);--t:#16231c"><span>Marketing</span><div><div><h3><span lang="vi">Nội dung dựa trên số liệu</span><span lang="en">Content guided by numbers</span></h3><ul>
+    <div class="big" aria-hidden="true"><svg viewBox="0 0 200 170" fill="none" stroke="#fff" stroke-width="9" stroke-linejoin="round"><path d="M100 34C76 14 40 12 12 20v122c28-8 64-6 88 14 24-20 60-22 88-14V20c-28-8-64-6-88 14zM100 34v122"/><path d="M34 52c16-3 30-1 44 6M34 82c16-3 30-1 44 6M166 52c-16-3-30-1-44 6M166 82c-16-3-30-1-44 6" stroke="#ffc62e"/></svg></div></article>
+  <article class="sh" style="--c:var(--sun);--t:#16231c"><div><h3><span lang="vi">Nội dung dựa trên số liệu</span><span lang="en">Content guided by numbers</span></h3><ul>
     <li><b><span lang="vi">Trưởng nhóm marketing và nội dung, Trung tâm Anh ngữ Linh Vũ</span><span lang="en">Marketing and content lead, Linh Vu English Center</span></b><span lang="vi">Phân tích bài đăng Facebook để chọn dạng nội dung, góp phần tăng 25% tương tác trung bình mỗi bài. 03/2026 – 07/2026</span><span lang="en">Analysed Facebook posts to choose formats, helping raise average interactions per post by 25%. 03/2026 – 07/2026</span></li>
-    <li><b><span lang="vi">Đại sứ thương hiệu, Future VPBanker, VPBank</span><span lang="en">Brand Ambassador, Future VPBanker, VPBank</span></b><span lang="vi">Được chọn qua vòng video giới thiệu và vòng giải tình huống theo nhóm. 11/2026</span><span lang="en">Selected through a video pitch and a group business case. 11/2026</span></li></ul></div><div class="big" aria-hidden="true">+25%</div></div></article>
-  <article class="sh" style="--i:2;--c:var(--red);--t:#16231c"><span>Video</span><div><div><h3><span lang="vi">Giải Nhất sáng tạo video</span><span lang="en">First Prize for creative video</span></h3><ul>
+    <li><b><span lang="vi">Đại sứ thương hiệu, Future VPBanker, VPBank</span><span lang="en">Brand Ambassador, Future VPBanker, VPBank</span></b><span lang="vi">Được chọn qua vòng video giới thiệu và vòng giải tình huống theo nhóm. 11/2026</span><span lang="en">Selected through a video pitch and a group business case. 11/2026</span></li></ul></div><div class="big" aria-hidden="true">+25%</div></article>
+  <article class="sh" style="--c:var(--red);--t:#16231c"><div><h3><span lang="vi">Giải Nhất sáng tạo video</span><span lang="en">First Prize for creative video</span></h3><ul>
     <li><b><span lang="vi">Cuộc thi sáng tạo video, 2026</span><span lang="en">Creative Video Competition, 2026</span></b><span lang="vi">Coca-Cola và Báo Tiền Phong đồng tổ chức</span><span lang="en">Co-organised by Coca-Cola and Tien Phong Newspaper</span></li>
-    <li><b><span lang="vi">Thành viên kỹ thuật, Ban Phát thanh Học viện Tài chính</span><span lang="en">Technical member, Academy of Finance Broadcasting Unit</span></b><span lang="vi">Vận hành livestream các sự kiện lớn của trường, cộng đồng hơn 100.000 người theo dõi. Từ 09/2024 đến nay</span><span lang="en">Run livestreams of major campus events for a community of more than 100,000 followers. Since 09/2024</span></li></ul></div><div class="big" aria-hidden="true"><svg viewBox="0 0 200 150"><rect x="6" y="6" width="188" height="138" rx="12" fill="#16231c"/><path d="M80 44v62l54-31z" fill="#ffc62e"/></svg></div></div></article>
+    <li><b><span lang="vi">Thành viên kỹ thuật, Ban Phát thanh Học viện Tài chính</span><span lang="en">Technical member, Academy of Finance Broadcasting Unit</span></b><span lang="vi">Vận hành livestream các sự kiện lớn của trường, cộng đồng hơn 100.000 người theo dõi. Từ 09/2024 đến nay</span><span lang="en">Run livestreams of major campus events for a community of more than 100,000 followers. Since 09/2024</span></li></ul></div><div class="big" aria-hidden="true"><svg viewBox="0 0 200 150"><rect x="6" y="6" width="188" height="138" rx="12" fill="#16231c"/><path d="M80 44v62l54-31z" fill="#ffc62e"/></svg></div></article>
   </div>
 </section>
 
@@ -234,40 +252,44 @@ const late=perm.map(()=>rnd()),nx=perm.map(()=>rnd()-.5),ny=perm.map(()=>rnd()-.
 const all=perm.map((p,i)=>[p%30-14.5,(p/30|0)-13,i<78?2:0]);all.labels=[];
 const split=(hit,miss,w1,w2)=>{let a=0,b=0;const x0=-(w1+w2+2)/2,s=Array.from({length:C},(_,i)=>{const f=i<78?i<hit:i-78<miss,q=f?a++:b++,w=f?w1:w2;return[x0+(f?0:w1+2)+q%w+.5,(q/w|0)-13,i<78?2:f?1:0]});s.labels=[[x0,hit+miss],[x0+w1+2,C-hit-miss]];return s};
 const S=[all,split(53,513,20,10),split(37,32,5,27)];S.push(S[2]);
+const loose=perm.map((_,i)=>[nx[i]*34,ny[i]*30,0]);
 
-const cv=$('cv'),g=cv.getContext('2d'),fin=$('finreport'),pin=fin.firstElementChild,sheets=$('sheets');
-const steps=[...document.querySelectorAll('.steps>div')],secs=[...document.querySelectorAll('main>section')],tabs=[...document.querySelectorAll('.tabs a')],tags=[...document.querySelectorAll('.tag')];
-let W,H,P,pos=0,last='';
-const size=()=>{P=Math.min(devicePixelRatio||1,2);W=cv.clientWidth;H=cv.clientHeight;cv.width=W*P;cv.height=H*P;last='';
- // Stack the sheets only where every one fits on screen, so no text is ever cut off.
- sheets.classList.remove('stack');sheets.classList.toggle('stack',[...sheets.children].every((c,i)=>c.offsetHeight+74+16+i*50+50<=innerHeight))};
+const cv=$('cv'),g=cv.getContext('2d'),steps=[...document.querySelectorAll('.steps>div')],picks=[...$('pick').children];
+let W=0,H=0,step=0,from=loose,now=loose,start=0,raf=0;
 const ease=t=>t<=0?0:t>=1?1:t*t*(3-2*t);
-function frame(){
- const r=fin.getBoundingClientRect(),q=Math.max(0,Math.min(1,(74-r.top)/(r.height-pin.offsetHeight))),to=Math.min(3,q*3.9),st=Math.min(3,Math.floor(q*3.9+.35));
- pos=still?st:Math.abs(to-pos)<1e-4?to:pos+(to-pos)*.14;
- steps.forEach((s,i)=>s.classList.toggle('on',i===st));
- const atEnd=scrollY+innerHeight>=root.scrollHeight-4,now=atEnd?secs.at(-1):secs.filter(s=>s.getBoundingClientRect().top<=innerHeight/2).at(-1)||secs[0];
- say(now===fin?steps[st]:now);const tab='#'+(now.dataset.tab??now.id);
- tabs.forEach(t=>t.hash===tab?t.setAttribute('aria-current','true'):t.removeAttribute('aria-current'));
- const key=pos.toFixed(4)+root.lang;
- if(key!==last&&r.bottom>0&&r.top<innerHeight){last=key;
-  const i=Math.min(2,pos|0),A=S[i],B=S[i+1],f=Math.max(0,Math.min(1,(pos-i-.3)/.6)),u=Math.min((W-36)/34,(H-40)/31),b=A===B?0:Math.sin(Math.PI*f)*u*6;
-  g.setTransform(P,0,0,P,0,0);g.clearRect(0,0,W,H);
-  for(let n=0;n<C;n++){const e=ease(f*1.6-late[n]*.6);g.fillStyle=COL[(e<.5?A:B)[n][2]];g.fillRect(W/2+(A[n][0]+(B[n][0]-A[n][0])*e-.41)*u+nx[n]*b,H/2+(A[n][1]+(B[n][1]-A[n][1])*e-.41)*u+ny[n]*b,u*.82,u*.82)}
-  g.fillStyle='#16231c';g.font=`600 ${Math.min(16,Math.max(11,u*1.12))}px "Be Vietnam Pro",sans-serif`;
-  for(const [s,a] of A===B?[[A,1]]:[[A,1-f*4],[B,f*4-3]])if(a>0){g.globalAlpha=Math.min(1,a);let edge=-1e4;
-   s.labels.forEach(([x,n],j)=>{const t=`${TXT[root.lang][j]}: ${n}`,px=Math.max(edge,W/2+x*u);g.fillText(t,px,H/2-14.1*u);edge=px+g.measureText(t).width+10})}
-  g.globalAlpha=1}
- requestAnimationFrame(frame)}
+function draw(t){raf=0;const B=S[step],f=still?1:Math.min(1,(t-start)/1100),u=Math.min((W-36)/34,(H-40)/31),b=Math.sin(Math.PI*f)*6;if(u<=0)return;
+ const P=Math.min(devicePixelRatio||1,2);g.setTransform(P,0,0,P,0,0);g.clearRect(0,0,W,H);
+ now=B.map((to,n)=>{const a=from[n],e=ease(f*1.6-late[n]*.6);return[a[0]+(to[0]-a[0])*e+nx[n]*b,a[1]+(to[1]-a[1])*e+ny[n]*b,e<.5?a[2]:to[2]]});
+ for(const [x,y,c] of now){g.fillStyle=COL[c];g.fillRect(W/2+(x-.41)*u,H/2+(y-.41)*u,u*.82,u*.82)}
+ if(f>.7){g.globalAlpha=(f-.7)/.3;g.fillStyle='#16231c';g.font=`600 ${Math.min(16,Math.max(11,u*1.12))}px "Be Vietnam Pro",sans-serif`;let edge=-1e4;
+  B.labels.forEach(([x,n],j)=>{const t=`${TXT[root.lang][j]}: ${n}`,px=Math.max(edge,W/2+x*u);g.fillText(t,px,H/2-14.1*u);edge=px+g.measureText(t).width+10});g.globalAlpha=1}
+ if(f<1)raf=requestAnimationFrame(draw)}
+const paint=()=>{if(!raf)raf=requestAnimationFrame(draw)};
+function go(n,fresh){const same=!fresh&&S[n]===S[step];step=n;steps.forEach((e,i)=>e.classList.toggle('on',i===n));picks.forEach((e,i)=>e.setAttribute('aria-pressed',String(i===n)));
+ if(!same){from=fresh?loose:now;start=performance.now()}say(steps[n]);paint()}
+picks.forEach((e,i)=>e.onclick=()=>go(i));
+const size=()=>{const P=Math.min(devicePixelRatio||1,2);W=cv.clientWidth;H=cv.clientHeight;cv.width=W*P;cv.height=H*P;paint()};
+new ResizeObserver(size).observe(cv);document.fonts.ready.then(paint);
 
-// Switch language without losing the reader's place.
-$('lang').onclick=()=>{const l=root.lang==='vi'?'en':'vi',keep=secs.filter(s=>s.getBoundingClientRect().top<=80).at(-1)||secs[0],off=keep.getBoundingClientRect().top;
- root.lang=l;size();scrollBy({top:keep.getBoundingClientRect().top-off,behavior:'instant'});
+const tabs=[...document.querySelectorAll('.ftabs button')],folders=[...document.querySelectorAll('.sh')];
+const folder=n=>{tabs.forEach((e,i)=>e.setAttribute('aria-pressed',String(i===n)));folders.forEach((e,i)=>e.classList.toggle('on',i===n))};
+tabs.forEach((e,i)=>e.onclick=()=>folder(i));folder(0);
+
+// Views: the address after # names the open one, so Back and shared links work.
+const views=[...document.querySelectorAll('main>section')],menu=[...document.querySelectorAll('.tabs a,.cta')];
+let view;
+function show(first){const v=views.find(e=>'#'+e.id===location.hash)||views[0];if(v===view)return;view=v;
+ for(const e of views)e.classList.toggle('on',e===v);for(const a of menu)a.hash==='#'+v.id?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current');
+ scrollTo({top:0,behavior:'instant'});if(!first){v.tabIndex=-1;v.focus({preventScroll:true})}
+ v.id==='finreport'?go(0,true):say(v)}
+addEventListener('hashchange',()=>show());show(true);requestAnimationFrame(()=>scrollTo(0,0));
+
+$('lang').onclick=()=>{const l=root.lang==='vi'?'en':'vi';root.lang=l;say(view.id==='finreport'?steps[step]:view);paint();
  const u=new URL(location);u.searchParams.set('lang',l);try{history.replaceState(null,'',u)}catch{}};
+const tags=[...document.querySelectorAll('.tag')];
 if(!still)addEventListener('pointermove',e=>{if(e.pointerType!=='mouse'||innerWidth<=820)return;const a=e.clientX/innerWidth-.5,b=e.clientY/innerHeight-.5;for(const t of tags)t.style.transform=`translate(${a*t.dataset.d*2}px,${b*t.dataset.d*2}px)`});
 // The name is typed into its cell once, then stays.
-if(!still)document.fonts.ready.then(()=>{const h=document.querySelector('h1'),t=h.textContent,c=h.parentElement;c.style.width=c.offsetWidth+'px';h.setAttribute('aria-label',t);let n=0;const i=setInterval(()=>{h.textContent=t.slice(0,++n);if(n>=t.length){clearInterval(i);c.style.width=''}},70)});
-new ResizeObserver(size).observe(cv);addEventListener('resize',size);document.fonts.ready.then(size);size();frame();
+if(!still&&view===views[0])document.fonts.ready.then(()=>{const h=document.querySelector('h1'),t=h.textContent,c=h.parentElement;c.style.width=c.offsetWidth+'px';h.setAttribute('aria-label',t);let n=0;const i=setInterval(()=>{h.textContent=t.slice(0,++n);if(n>=t.length){clearInterval(i);c.style.width=''}},70)});
 }
 </script>
 </body>
